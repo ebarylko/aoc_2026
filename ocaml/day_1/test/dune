@@ -1,0 +1,4 @@
+(test
+ (name test_day_1)
+ (libraries base alcotest day_1)
+ (modules test_day_1))
