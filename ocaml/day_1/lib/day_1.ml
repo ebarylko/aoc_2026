@@ -13,6 +13,7 @@ let take_first_three_ids : (int * int) list -> int list =
   List.map ~f:Base.fst
   |.
   Fn.flip List.take 3
+
 let get_three_most_common_ids : (int * int) list -> int list =
   take_first_three_ids
   |.
