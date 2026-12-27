@@ -30,6 +30,7 @@ let suite =
   [ "Small example", `Quick, test_find_most_common_ids_prod example_ids 186276;
     "First part input", `Quick, test_find_most_common_ids_prod part_1_ids 26547168;
     "Small example", `Quick, test_find_least_common_ids_prod example_ids 193050;
+    "Second part ids", `Quick, test_find_least_common_ids_prod part_1_ids 44242704;
   ]
 
 let () =

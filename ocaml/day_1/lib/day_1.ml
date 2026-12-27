@@ -24,5 +24,16 @@ let calc_prod_of_most_common_ids : int list -> int =
   |. get_three_most_common_ids
   |. frequencies ~compare:Int.compare
 
+
+let compare_by_ascending_freq : (int * int) -> (int * int) -> int
+  = Comparable.lift Int.compare ~f:snd
+
+let get_three_least_common_ids : (int * int) list -> int list =
+  take_first_three_ids
+  |.
+  List.sort ~compare:compare_by_ascending_freq
+
 let calc_prod_of_least_common_ids: int list -> int =
-  Fn.const 3
+  List.fold ~init:1 ~f:( * )
+  |. get_three_least_common_ids
+  |. frequencies ~compare:Int.compare
