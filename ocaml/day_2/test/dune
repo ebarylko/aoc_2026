@@ -1,0 +1,5 @@
+(test
+ (name test_day_2)
+ (libraries base alcotest day_2)
+ (deps (source_tree ../input ))
+ (modules test_day_2))
