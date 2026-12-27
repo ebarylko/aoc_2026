@@ -3,7 +3,10 @@ open Day_1
 open Base
 
 let test_find_most_common_ids_prod ids expected_prod () =
-    check int "Same product"  expected_prod (calc_prod_of_most_common_ids ids)
+  check int "Same product"  expected_prod (calc_prod_of_most_common_ids ids)
+
+let test_find_least_common_ids_prod ids expected_prod () =
+    check int "Same product"  expected_prod (calc_prod_of_least_common_ids ids)
 
 let example_ids = [57 ; 57 ; 55 ; 57 ; 76 ; 78
                   ; 57 ; 45 ; 43 ; 78 ; 43 ; 76 ; 43
@@ -25,7 +28,9 @@ let part_1_ids: int list = read_file "../input/day1.txt"
 
 let suite =
   [ "Small example", `Quick, test_find_most_common_ids_prod example_ids 186276;
-    "First part input", `Quick, test_find_most_common_ids_prod part_1_ids 26547168]
+    "First part input", `Quick, test_find_most_common_ids_prod part_1_ids 26547168;
+    "Small example", `Quick, test_find_least_common_ids_prod example_ids 193050;
+  ]
 
 let () =
   Alcotest.run "Day 1" [ "Calculating most frequent id products", suite ]

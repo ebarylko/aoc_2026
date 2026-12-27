@@ -23,3 +23,6 @@ let calc_prod_of_most_common_ids : int list -> int =
   List.fold ~init:1 ~f:( * )
   |. get_three_most_common_ids
   |. frequencies ~compare:Int.compare
+
+let calc_prod_of_least_common_ids: int list -> int =
+  Fn.const 3
