@@ -32,7 +32,8 @@ type waypoint_distance = waypoint * int
 let distance_from (starting_pos: waypoint) (end_pos: waypoint) : int =
   if equal_waypoint starting_pos end_pos then 6 else (waypoint_to_enum end_pos - waypoint_to_enum  starting_pos) % 6
 
-
+(** Takes a program of waypoint transitions and returns an analogue to the transitions
+    where the initial waypoint is always Red*)
 let add_initial_waypoint: program -> waypoint Seq.t =
   String.to_list
   >> Seq.of_list
@@ -41,7 +42,6 @@ let add_initial_waypoint: program -> waypoint Seq.t =
 
 let gen_sliding_window_of_2 (waypoints: waypoint Seq.t) : (waypoint * waypoint) Seq.t =
   Seq.zip waypoints (Seq.drop waypoints 1)
-
 
 (** Takes a program describing the waypoints travelled to and returns a
     collection of all of the consecutive waypoints in the program*)
@@ -59,3 +59,5 @@ let calc_distance_traversed: program -> int =
   to_consecutive_waypoints
   >> Seq.map ~f:calc_distance_between_waypoints
   >> Seq.fold ~f: ( + ) ~init: 0
+
+let calc_distance_of_rearranged_program: program -> int = Fn.const 0
