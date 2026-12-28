@@ -1,14 +1,24 @@
 open Alcotest
 open Day_2
+open Base
 
 let example_program = "obbvb"
 
 let test_calc_distance_travelled program expected_distance () =
   check int "Same distance" expected_distance (calc_distance_traversed program)
 
-let suite =
-  [ "Small example", `Quick, test_calc_distance_travelled example_program 16;
-  ]
+type test_input = {program: string; expected_distance: int}
+
+(** Takes a scenario to check and generates the test case corresponding to it*)
+let to_test_case (scenario: test_input) = "Example", `Quick, test_calc_distance_travelled scenario.program scenario.expected_distance
+
+let gen_test_suite = List.map ~f:to_test_case
+
+let suite = gen_test_suite [{program = example_program; expected_distance = 16};
+                            {program = "roygbv"; expected_distance = 11};
+                            {program = "vbgyor"; expected_distance = 30};
+                            {program = "vvvvvv"; expected_distance = 35}]
+
 
 let () =
   Alcotest.run "Day 2" [ "Calculating distance travelled by robot", suite ]
