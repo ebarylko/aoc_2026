@@ -3,49 +3,62 @@ module Seq = Sequence
 
 type program = string
 
-type waypoint =
+module Waypoint = struct
+  module T = struct
+    type t =
         Red
       | Orange
       | Yellow
       | Green
       | Blue
       | Violet
-[@@deriving enum, eq]
+    [@@deriving enum, eq, compare, sexp_of]
+  end
+  include T
+  include Comparator.Make(T)
+end
+
+(* type waypoint = *)
+(*     Red *)
+(*   | Orange *)
+(*   | Yellow *)
+(*   | Green *)
+(*   | Blue *)
+(*   | Violet *)
+(* [@@deriving enum, eq] *)
 
 
 
-let char_to_waypoint: (char, waypoint, Char.comparator_witness) Map.t  = Map.of_alist_exn (module Char) [('r', Red);
-                                                                                                         ('g', Green);
-                                                                                                         ('b', Blue);
-                                                                                                         ('o', Orange);
-                                                                                                         ('v', Violet);
-                                                                                                         ('y', Yellow);]
-let to_waypoint : char -> waypoint = Map.find_exn char_to_waypoint
+let char_to_waypoint: (char, Waypoint.t, Char.comparator_witness) Map.t  = Map.of_alist_exn (module Char) [('r', Waypoint.Red);
+                                                                                                         ('g', Waypoint.Green);
+                                                                                                         ('b', Waypoint.Blue);
+                                                                                                         ('o', Waypoint.Orange);
+                                                                                                         ('v', Waypoint.Violet);
+                                                                                                         ('y', Waypoint.Yellow);]
+
+let to_waypoint : char -> Waypoint.t = Map.find_exn char_to_waypoint
 
 let ( >> ) f g = Fn.flip Fn.compose f g
 
-(** This type represents the current waypoint and the distance travelled
-    from the initial waypoint up to it*)
-type waypoint_distance = waypoint * int
-
 (** Takes two waypoints and calculates the distance between them *)
-let distance_from (starting_pos: waypoint) (end_pos: waypoint) : int =
-  if equal_waypoint starting_pos end_pos then 6 else (waypoint_to_enum end_pos - waypoint_to_enum  starting_pos) % 6
+let distance_from (starting_pos: Waypoint.t) (end_pos: Waypoint.t) : int =
+  let open Waypoint in 
+  if equal starting_pos end_pos then 6 else (to_enum end_pos - to_enum starting_pos) % 6
 
 (** Takes a program of waypoint transitions and returns an analogue to the transitions
     where the initial waypoint is always Red*)
-let add_initial_waypoint: program -> waypoint Seq.t =
+let add_initial_waypoint: program -> Waypoint.t Seq.t =
   String.to_list
   >> Seq.of_list
   >> Seq.map ~f:to_waypoint
-  >> Fn.flip Seq.shift_right Red
+  >> Fn.flip Seq.shift_right Waypoint.Red
 
-let gen_sliding_window_of_2 (waypoints: waypoint Seq.t) : (waypoint * waypoint) Seq.t =
+let gen_sliding_window_of_2 (waypoints: Waypoint.t Seq.t) : (Waypoint.t * Waypoint.t) Seq.t =
   Seq.zip waypoints (Seq.drop waypoints 1)
 
 (** Takes a program describing the waypoints travelled to and returns a
     collection of all of the consecutive waypoints in the program*)
-let to_consecutive_waypoints  : program -> (waypoint * waypoint) Seq.t =
+let to_consecutive_waypoints  : program -> (Waypoint.t * Waypoint.t) Seq.t =
   add_initial_waypoint
   >> gen_sliding_window_of_2
 
