@@ -28,11 +28,16 @@ let test_waypoints_were_rearranged_correctly program expected_distance () =
   check int "Same distance" expected_distance (calc_distance_of_rearranged_program program)
 
 (** Takes a scenario to check and generates the test case corresponding to it*)
-let to_part_2_test_case (scenario: test_input) = "Example", `Quick, test_waypoints_were_rearranged_correctly scenario.program scenario.expected_distance
+let to_part_2_test_case (scenario: test_input) = "Example rearrangement", `Quick, test_waypoints_were_rearranged_correctly scenario.program scenario.expected_distance
 
 let gen_part_2_suite = List.map ~f:to_part_2_test_case
 
-let part_2_suite = gen_part_2_suite [{program = example_program; expected_distance = 16}]
+let part_2_suite = gen_part_2_suite [{program = "rybryb"; expected_distance = 32};
+                                     {program = "vrvbvg"; expected_distance = 33};
+                                     {program = "groovyyoyo"; expected_distance = 55};
+                                     {program = "roygbvroygbvroygbv"; expected_distance = 103};
+                                     {program = program_input; expected_distance = 6451}
+                                    ]
 
 
 let () =

@@ -18,17 +18,6 @@ module Waypoint = struct
   include Comparator.Make(T)
 end
 
-(* type waypoint = *)
-(*     Red *)
-(*   | Orange *)
-(*   | Yellow *)
-(*   | Green *)
-(*   | Blue *)
-(*   | Violet *)
-(* [@@deriving enum, eq] *)
-
-
-
 let char_to_waypoint: (char, Waypoint.t, Char.comparator_witness) Map.t  = Map.of_alist_exn (module Char) [('r', Waypoint.Red);
                                                                                                          ('g', Waypoint.Green);
                                                                                                          ('b', Waypoint.Blue);
@@ -93,7 +82,7 @@ let can_go_to_another_waypoint: available_waypoints -> bool =
   Fn.non Map.is_empty
 
 let compare_by_distance_from (initial_point: Waypoint.t) : Waypoint.t -> Waypoint.t -> int =
-  Comparable.lift (Fn.flip Int.compare) ~f:(distance_from initial_point)
+  Comparable.lift Int.compare ~f:(distance_from initial_point)
 
 
 (** Takes a waypoint, a collection of available waypoints to travel to, and returns the waypoint that is farthest
